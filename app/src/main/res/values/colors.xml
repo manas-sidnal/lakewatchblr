@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lake_primary">#0E7C86</color>
+    <color name="lake_on_primary">#FFFFFF</color>
+    <color name="lake_primary_container">#D6F1F3</color>
+    <color name="lake_on_primary_container">#00363B</color>
+
+    <color name="lake_secondary">#2F6F8F</color>
+    <color name="lake_on_secondary">#FFFFFF</color>
+
+    <color name="lake_background">#F4F9FA</color>
+    <color name="lake_surface">#FFFFFF</color>
+    <color name="lake_on_surface">#12262A</color>
+    <color name="lake_on_surface_variant">#4A6166</color>
+    <color name="lake_outline">#C9DADD</color>
+
+    <color name="severity_low">#2E9E6B</color>
+    <color name="severity_medium">#E8962E</color>
+    <color name="severity_critical">#D64545</color>
+
+    <color name="sdg_6">#26BDE2</color>
+    <color name="sdg_11">#FD9D24</color>
+    <color name="sdg_15">#56C02B</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

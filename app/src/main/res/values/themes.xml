@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.LakeWatch" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/lake_primary</item>
+        <item name="colorOnPrimary">@color/lake_on_primary</item>
+        <item name="colorPrimaryContainer">@color/lake_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/lake_on_primary_container</item>
+
+        <item name="colorSecondary">@color/lake_secondary</item>
+        <item name="colorOnSecondary">@color/lake_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/lake_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/lake_on_primary_container</item>
+
+        <item name="android:colorBackground">@color/lake_background</item>
+        <item name="colorSurface">@color/lake_surface</item>
+        <item name="colorOnSurface">@color/lake_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/lake_on_surface_variant</item>
+        <item name="colorOutline">@color/lake_outline</item>
+    </style>
+
+    <style name="Theme.LakeWatch" parent="Base.Theme.LakeWatch" />
+</resources>
