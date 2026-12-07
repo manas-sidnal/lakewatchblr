@@ -18,15 +18,14 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.lakewatch.R;
-import com.example.lakewatch.data.DummyData;
-import com.example.lakewatch.model.Lake;
+import com.example.lakewatch.data.LakeWatchDatabase;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-import java.util.ArrayList;
 import java.util.List;
+
 
 public class ReportFragment extends Fragment {
 
@@ -38,6 +37,7 @@ public class ReportFragment extends Fragment {
     private ChipGroup severityGroup;
     private ImageView previewImage;
     private View photoPlaceholder;
+    private Uri selectedPhotoUri;
 
     // Modern system photo picker (no permissions needed)
     private final ActivityResultLauncher<PickVisualMediaRequest> photoPicker =
@@ -76,10 +76,7 @@ public class ReportFragment extends Fragment {
         previewImage = view.findViewById(R.id.iv_preview);
         photoPlaceholder = view.findViewById(R.id.photo_placeholder);
 
-        List<String> lakeNames = new ArrayList<>();
-        for (Lake lake : DummyData.getLakes()) {
-            lakeNames.add(lake.getName());
-        }
+        List<String> lakeNames = new LakeWatchDatabase(requireContext()).getLakeNames();
         lakeInput.setAdapter(new ArrayAdapter<>(requireContext(),
                 android.R.layout.simple_dropdown_item_1line, lakeNames));
 
@@ -104,12 +101,14 @@ public class ReportFragment extends Fragment {
     }
 
     private void showPreview(Uri uri) {
+        selectedPhotoUri = uri;
         previewImage.setImageURI(uri);
         previewImage.setVisibility(View.VISIBLE);
         photoPlaceholder.setVisibility(View.GONE);
     }
 
     private void clearPreview() {
+        selectedPhotoUri = null;
         previewImage.setImageDrawable(null);
         previewImage.setVisibility(View.GONE);
         photoPlaceholder.setVisibility(View.VISIBLE);
@@ -138,7 +137,18 @@ public class ReportFragment extends Fragment {
             return;
         }
 
-        Snackbar.make(root, "Report submitted. Thank you for protecting our lakes!",
+        String issue = ((com.google.android.material.chip.Chip)
+                issueGroup.findViewById(issueGroup.getCheckedChipId())).getText().toString();
+        String severity = ((com.google.android.material.chip.Chip)
+                severityGroup.findViewById(severityGroup.getCheckedChipId())).getText().toString();
+        long id = new LakeWatchDatabase(requireContext()).addReport(lake, issue, severity,
+                desc, "You", selectedPhotoUri == null ? null : selectedPhotoUri.toString());
+        if (id < 0) {
+            Snackbar.make(root, "Could not save your report. Please try again.", Snackbar.LENGTH_LONG).show();
+            return;
+        }
+
+        Snackbar.make(root, "Report saved on this device. Thank you for protecting our lakes!",
                 Snackbar.LENGTH_LONG).show();
 
         lakeInput.setText("", false);

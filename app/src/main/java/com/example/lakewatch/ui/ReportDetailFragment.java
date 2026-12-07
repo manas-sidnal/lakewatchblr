@@ -14,7 +14,7 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.lakewatch.R;
-import com.example.lakewatch.data.DummyData;
+import com.example.lakewatch.data.LakeWatchDatabase;
 import com.example.lakewatch.model.Report;
 
 public class ReportDetailFragment extends Fragment {
@@ -45,14 +45,10 @@ public class ReportDetailFragment extends Fragment {
                 requireActivity().getOnBackPressedDispatcher().onBackPressed());
 
         int reportId = getArguments() != null ? getArguments().getInt(ARG_REPORT_ID, -1) : -1;
-        Report report = null;
-        for (Report r : DummyData.getReports()) {
-            if (r.getId() == reportId) {
-                report = r;
-                break;
-            }
-        }
+        Report report = new LakeWatchDatabase(requireContext()).getReport(reportId);
         if (report == null) {
+            ((TextView) view.findViewById(R.id.tv_lake_name)).setText("Report unavailable");
+            ((TextView) view.findViewById(R.id.tv_description)).setText("This report may have been removed from local storage.");
             return;
         }
 

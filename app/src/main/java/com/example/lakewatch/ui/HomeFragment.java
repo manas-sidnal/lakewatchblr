@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.lakewatch.R;
 import com.example.lakewatch.adapter.ReportAdapter;
-import com.example.lakewatch.data.DummyData;
+import com.example.lakewatch.data.LakeWatchDatabase;
 
 public class HomeFragment extends Fragment {
 
@@ -42,6 +42,6 @@ public class HomeFragment extends Fragment {
                         .addToBackStack(null)
                         .commit());
         recyclerView.setAdapter(adapter);
-        adapter.submitList(DummyData.getReports());
+        adapter.submitList(new LakeWatchDatabase(requireContext()).getReports());
     }
 }

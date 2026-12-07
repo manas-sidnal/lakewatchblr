@@ -15,10 +15,9 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.lakewatch.R;
-import com.example.lakewatch.data.DummyData;
+import com.example.lakewatch.data.LakeWatchDatabase;
 import com.example.lakewatch.model.Report;
 
-import java.util.List;
 
 public class ImpactFragment extends Fragment {
 
@@ -34,17 +33,10 @@ public class ImpactFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        List<Report> reports = DummyData.getReports();
-        int critical = 0;
-        int resolved = 0;
-        for (Report r : reports) {
-            if (Report.SEVERITY_CRITICAL.equals(r.getSeverity())) critical++;
-            if (r.getStatus() == Report.STATUS_RESOLVED) resolved++;
-        }
-
-        ((TextView) view.findViewById(R.id.tv_stat_total)).setText(String.valueOf(reports.size()));
-        ((TextView) view.findViewById(R.id.tv_stat_critical)).setText(String.valueOf(critical));
-        ((TextView) view.findViewById(R.id.tv_stat_resolved)).setText(String.valueOf(resolved));
+        LakeWatchDatabase database = new LakeWatchDatabase(requireContext());
+        ((TextView) view.findViewById(R.id.tv_stat_total)).setText(String.valueOf(database.countReports()));
+        ((TextView) view.findViewById(R.id.tv_stat_critical)).setText(String.valueOf(database.countCritical()));
+        ((TextView) view.findViewById(R.id.tv_stat_resolved)).setText(String.valueOf(database.countResolved()));
 
         LinearLayout container = view.findViewById(R.id.sdg_container);
         addSdgCard(container, "SDG 6", R.color.sdg_6,
