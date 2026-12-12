@@ -61,9 +61,15 @@ public class LakeWatchDatabase extends SQLiteOpenHelper {
         }
     }
 
+    // Converts text like "2h ago" or "3d ago" into milliseconds.
     private long ageMillis(String age) {
-        if (age.endsWith("h ago")) return Long.parseLong(age.split(" ")[0]) * 60L * 60L * 1000L;
-        if (age.endsWith("d ago")) return Long.parseLong(age.split(" ")[0]) * 24L * 60L * 60L * 1000L;
+        if (age == null) return 0L;
+        String token = age.trim().split(" ")[0]; // e.g. "2h" or "3d"
+        String digits = token.replaceAll("[^0-9]", "");
+        if (digits.isEmpty()) return 0L;
+        long value = Long.parseLong(digits);
+        if (token.endsWith("h")) return value * 60L * 60L * 1000L;
+        if (token.endsWith("d")) return value * 24L * 60L * 60L * 1000L;
         return 0L;
     }
 
