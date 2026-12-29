@@ -18,6 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.lakewatch.R;
+import com.example.lakewatch.auth.AuthManager;
 import com.example.lakewatch.data.LakeWatchDatabase;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.snackbar.Snackbar;
@@ -142,7 +143,7 @@ public class ReportFragment extends Fragment {
         String severity = ((com.google.android.material.chip.Chip)
                 severityGroup.findViewById(severityGroup.getCheckedChipId())).getText().toString();
         long id = new LakeWatchDatabase(requireContext()).addReport(lake, issue, severity,
-                desc, "You", selectedPhotoUri == null ? null : selectedPhotoUri.toString());
+                desc, AuthManager.getReporterName(requireContext()), selectedPhotoUri == null ? null : selectedPhotoUri.toString());
         if (id < 0) {
             Snackbar.make(root, "Could not save your report. Please try again.", Snackbar.LENGTH_LONG).show();
             return;
