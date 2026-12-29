@@ -1,5 +1,6 @@
 package com.example.lakewatch;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -10,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
+import com.example.lakewatch.auth.AuthManager;
 import com.example.lakewatch.ui.HomeFragment;
 import com.example.lakewatch.ui.ImpactFragment;
 import com.example.lakewatch.ui.LakesFragment;
@@ -21,6 +23,11 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (AuthManager.needsLogin(this)) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
